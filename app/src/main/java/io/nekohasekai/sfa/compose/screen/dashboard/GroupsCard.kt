@@ -56,6 +56,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -76,8 +77,11 @@ import io.nekohasekai.sfa.compose.model.Group
 import io.nekohasekai.sfa.compose.model.GroupItem
 import io.nekohasekai.sfa.compose.screen.dashboard.groups.GroupsUiState
 import io.nekohasekai.sfa.compose.screen.dashboard.groups.GroupsViewModel
+import io.nekohasekai.sfa.compose.theme.LocalStatusColors
+import io.nekohasekai.sfa.compose.theme.StatusColors
 import io.nekohasekai.sfa.compose.topbar.LocalScaffoldPadding
 import io.nekohasekai.sfa.compose.topbar.OverrideTopBar
+import io.nekohasekai.sfa.compose.util.ensureContrast
 import io.nekohasekai.sfa.compose.util.rememberSheetDismissFromContentOnlyIfGestureStartedAtTopModifier
 import io.nekohasekai.sfa.constant.Status
 import io.nekohasekai.sfa.utils.CommandClient
@@ -351,40 +355,22 @@ private val GroupCardBottomShape = RoundedCornerShape(bottomStart = 16.dp, botto
 
 @Immutable
 private data class UrlTestPalette(
-    val good: Color,
-    val medium: Color,
-    val bad: Color,
+    val status: StatusColors,
     val neutral: Color,
 ) {
     fun forDelay(delay: Int): Color = when {
         delay <= 0 -> neutral
-        delay < 800 -> good
-        delay < 1500 -> medium
-        else -> bad
+        delay < 800 -> status.good
+        delay < 1500 -> status.medium
+        else -> status.bad
     }
 }
 
 @Composable
 private fun rememberUrlTestPalette(): UrlTestPalette {
-    val darkTheme = isSystemInDarkTheme()
-    val neutral = MaterialTheme.colorScheme.onSurface.copy(alpha = if (darkTheme) 0.09f else 0.07f)
-    return remember(darkTheme, neutral) {
-        if (darkTheme) {
-            UrlTestPalette(
-                good = Color(0xFF7CB89E),
-                medium = Color(0xFFD3A45E),
-                bad = Color(0xFFDB8A62),
-                neutral = neutral,
-            )
-        } else {
-            UrlTestPalette(
-                good = Color(0xFF3D8168),
-                medium = Color(0xFFA8742F),
-                bad = Color(0xFFC25E32),
-                neutral = neutral,
-            )
-        }
-    }
+    val status = LocalStatusColors.current
+    val neutral = MaterialTheme.colorScheme.onSurface.copy(alpha = if (isSystemInDarkTheme()) 0.09f else 0.07f)
+    return remember(status, neutral) { UrlTestPalette(status, neutral) }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -616,6 +602,7 @@ private fun ProxyChip(
     modifier: Modifier = Modifier,
 ) {
     val chipShape = RoundedCornerShape(12.dp)
+    val chipColor = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
     Box(modifier = modifier) {
         Surface(
             modifier =
@@ -624,12 +611,7 @@ private fun ProxyChip(
                 .clip(chipShape)
                 .clickable(enabled = isSelectable, onClick = onClick),
             shape = chipShape,
-            color =
-            if (isSelected) {
-                MaterialTheme.colorScheme.primaryContainer
-            } else {
-                MaterialTheme.colorScheme.surface
-            },
+            color = chipColor,
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
@@ -662,17 +644,18 @@ private fun ProxyChip(
                         style = if (listLayout) MaterialTheme.typography.bodySmall else MaterialTheme.typography.labelSmall,
                         color =
                         if (isSelected) {
-                            MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
+                            MaterialTheme.colorScheme.onPrimaryContainer
                         } else {
                             MaterialTheme.colorScheme.onSurfaceVariant
                         },
                     )
+                    val testBackground = palette.status.good.copy(alpha = 0.09f)
                     Surface(
                         modifier = Modifier
                             .clip(RoundedCornerShape(999.dp))
                             .clickable(role = Role.Button) { if (!isTesting) onUrlTest() },
                         shape = RoundedCornerShape(999.dp),
-                        color = palette.good.copy(alpha = 0.09f),
+                        color = testBackground,
                     ) {
                         Box(
                             modifier =
@@ -685,14 +668,15 @@ private fun ProxyChip(
                                 CircularProgressIndicator(
                                     modifier = Modifier.size(14.dp),
                                     strokeWidth = 2.dp,
-                                    color = palette.good,
+                                    color = palette.status.good,
                                 )
                             } else {
+                                val textColor = if (item.urlTestDelay > 0) palette.forDelay(item.urlTestDelay) else palette.status.good
                                 Text(
                                     text = if (item.urlTestDelay > 0) "${item.urlTestDelay}ms" else stringResource(R.string.url_test),
                                     style = if (listLayout) MaterialTheme.typography.bodySmall else MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = if (item.urlTestDelay > 0) palette.forDelay(item.urlTestDelay) else palette.good,
+                                    color = textColor.ensureContrast(testBackground.compositeOver(chipColor)),
                                     maxLines = 1,
                                 )
                             }
