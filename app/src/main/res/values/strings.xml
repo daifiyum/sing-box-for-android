@@ -39,14 +39,13 @@
     <string name="update">Update</string>
     <string name="read_more">Read More</string>
     <string name="no_thanks">No, thanks</string>
-    <string name="options">Options</string>
     <string name="more_options">More options</string>
 
     <!-- Common States -->
     <string name="enabled">Enabled</string>
     <string name="disabled">Disabled</string>
     <string name="loading">Loading…</string>
-    <string name="calculating">Calculating…</string>
+    <string name="calculating">Calculating...</string>
     <string name="auto">Auto</string>
     <string name="success">Success</string>
     <string name="default_text">Default</string>
@@ -257,7 +256,7 @@
     <string name="per_app_proxy_manage">Manage</string>
     <string name="content_description_app_icon">App icon</string>
     <string name="per_app_proxy_managed_mode">Managed Mode</string>
-    <string name="per_app_proxy_managed_mode_description">Automatically exclude China apps</string>
+    <string name="per_app_proxy_managed_mode_description">Automatically Exclude China apps</string>
     <string name="per_app_proxy_package_query_mode">Mode</string>
     <string name="per_app_proxy_shizuku_required">When installed from the Play Store, per-app proxy requires Shizuku. Google Play refuses to allow us to use the QUERY_ALL_PACKAGES permission (while not prohibiting other similar apps from doing so), which is required for listing apps.</string>
     <string name="per_app_proxy_root_required">When installed from the Play Store, per-app proxy requires ROOT. Google Play refuses to allow us to use the QUERY_ALL_PACKAGES permission (while not prohibiting other similar apps from doing so), which is required for listing apps.</string>
@@ -303,7 +302,6 @@
     <string name="fdroid_mirror_testing">Testing…</string>
     <string name="fdroid_mirror_latency">%d ms</string>
     <string name="fdroid_mirror_failed">Failed</string>
-    <string name="fdroid_mirror_untested">—</string>
     <string name="fdroid_mirror_add">Add Mirror</string>
     <string name="fdroid_mirror_name_hint">Name</string>
     <string name="fdroid_mirror_url_hint">URL</string>
@@ -417,7 +415,7 @@
     <string name="profile_icon">Profile Icon</string>
     <string name="select_icon">Select Icon</string>
     <string name="select_profile_icon">Select Profile Icon</string>
-    <string name="search_icons_placeholder">Search icons…</string>
+    <string name="search_icons_placeholder">Search icons...</string>
     <string name="search_icons">Search icons</string>
     <string name="close_search">Close search</string>
     <string name="current_icon_format">Current: %s</string>
@@ -602,9 +600,7 @@
     <string name="report_section_reports">Reports</string>
     <string name="report_section_files">Files</string>
     <string name="report_delete_all">Delete All</string>
-    <string name="report_delete">Delete</string>
     <string name="report_share">Share</string>
-    <string name="report_share_with_config">Share With Configuration</string>
     <string name="report_with_config">With Configuration</string>
     <string name="report_with_log">With Log</string>
     <string name="report_share_privacy_warning">Logs and configuration files may contain private content and should not be made public.</string>
@@ -613,7 +609,6 @@
     <string name="report_age_encryption_description">[age](https://github.com/filosottile/age) is a modern and secure asymmetric encryption tool. When enabled, the zip file is encrypted with this project\'s public key so it can be posted publicly, e.g. in GitHub issues.</string>
     <string name="report_metadata">Metadata</string>
     <string name="report_configuration">Configuration</string>
-    <string name="report_origin_local">Local</string>
     <string name="service_not_started">Service not started</string>
     <string name="service_reload_required">Reload service to apply changes</string>
     <string name="service_restart_required">Restart service to apply changes</string>
@@ -629,7 +624,7 @@
     <string name="oom_report_description">When memory limit is enabled, you will receive a report if the service memory exceeds the limit. You can also manually trigger report collection.</string>
     <string name="oom_report_fetch">Fetch Memory Report</string>
     <string name="oom_report_enable_memory_limit">Enable Memory Limit</string>
-    <string name="oom_report_enable_memory_limit_description">Provide a soft memory limit for the service. The service will take multiple measures to try to stay within this memory limit.</string>
+    <string name="oom_report_enable_memory_limit_description">Provide a soft memory limit for the service. The service will perform multiple processes to try to stay within this memory limit.</string>
     <string name="oom_report_memory_limit">Memory Limit</string>
     <string name="oom_report_kill_connections">Kill Connections</string>
     <string name="oom_report_kill_connections_description">Kill all connections to free memory when the service memory exceeds the limit.</string>
@@ -683,7 +678,6 @@
 
     <!-- Remote Control -->
     <string name="remote_control">Remote Control</string>
-    <string name="remote_servers">Servers</string>
     <string name="remote_no_servers">No servers</string>
     <string name="remote_new_server">New Server</string>
     <string name="remote_edit_server">Edit Server</string>
